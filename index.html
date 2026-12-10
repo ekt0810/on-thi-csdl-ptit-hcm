@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123d3a">
+  <meta name="description" content="Ôn Cơ sở dữ liệu theo 8 chủ đề PTIT HCM: bài mẫu, 40 câu trắc nghiệm có giải thích và PDF 35 trang.">
+  <title>Ôn CSDL · Góc học PTIT HCM</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <aside class="sidebar" aria-label="Điều hướng chính">
+    <a class="brand" href="#tong-quan" aria-label="Ôn CSDL, về tổng quan"><span class="brand-mark">DB<span>→</span></span><span>Ôn CSDL<small>GÓC HỌC PTIT HCM</small></span></a>
+    <p class="nav-label">KHÔNG GIAN ÔN TẬP</p>
+    <nav>
+      <a href="#tong-quan" data-route="tong-quan"><span aria-hidden="true">◫</span>Tổng quan</a>
+      <a href="#ly-thuyet" data-route="ly-thuyet"><span aria-hidden="true">▤</span>Học theo chủ đề</a>
+      <a href="#trac-nghiem" data-route="trac-nghiem"><span aria-hidden="true">✓</span>Luyện trắc nghiệm</a>
+      <a href="#tai-lieu" data-route="tai-lieu"><span aria-hidden="true">↓</span>Tài liệu PDF</a>
+    </nav>
+    <div class="sidebar-note"><span class="status-dot"></span>Học theo nhịp của bạn<p>Đọc một dạng, thử một bài.<br>Hiểu rồi mới chuyển phần.</p></div>
+    <div class="sidebar-bottom"><span>INT1313 / CƠ SỞ DỮ LIỆU</span><p>Tài liệu tự biên soạn.<br>Không phải đề thi chính thức.</p></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span class="breadcrumb">Góc học <span>/</span> <strong id="page-label">Tổng quan</strong></span><span class="save-status"><span class="status-dot"></span><span id="save-label">Lưu tiến độ trên thiết bị</span></span></header>
+    <main id="main" tabindex="-1">
+      <section id="view-tong-quan" class="view">
+        <div class="eyebrow">CƠ SỞ DỮ LIỆU · PTIT TP.HCM</div>
+        <div class="hero">
+          <div class="hero-copy"><h1>Học chắc từng dạng.<br><span>Ôn thi có phương pháp.</span></h1><p>Từ mô hình ER đến chuẩn hóa: nắm ý chính, xem cách giải, rồi tự kiểm tra bằng bài tập.</p><div class="actions"><a class="button primary" href="#ly-thuyet">Bắt đầu ôn tập <span aria-hidden="true">→</span></a><a class="button secondary" href="#trac-nghiem">Làm thử một đề</a></div><div class="hero-meta"><span>8 chủ đề</span><i></i><span>40 câu có giải thích</span><i></i><span>PDF 35 trang</span></div></div>
+          <div class="hero-art" aria-hidden="true"><div class="art-grid"></div><div class="art-note note-top">R(A, B, C, D)</div><svg viewBox="0 0 300 240"><path d="M90 72V143H197"/><path d="M150 96V176H205"/><rect x="35" y="35" width="112" height="55" rx="11"/><rect x="173" y="120" width="94" height="48" rx="9"/><rect x="66" y="170" width="116" height="45" rx="9"/><text x="91" y="69">A → B</text><text x="220" y="150">B → C</text><text x="124" y="198">A⁺ = ABC</text><circle cx="90" cy="143" r="5"/><circle cx="150" cy="176" r="5"/></svg><div class="art-note note-bottom"><span>✓</span> Hiểu cách làm, nhớ lâu hơn</div></div>
+        </div>
+        <div class="stats"><div><span class="stat-icon">▤</span><div><strong>8</strong><span>Chủ đề trọng tâm</span></div></div><div><span class="stat-icon">✓</span><div><strong>2 đề</strong><span>Trắc nghiệm & tự luận trong PDF</span></div></div><div><span class="stat-icon">↗</span><div><strong id="overview-progress">0 / 8</strong><span>Chủ đề đã đánh dấu học xong</span></div></div></div>
+        <div class="section-heading"><div><span class="eyebrow">LỘ TRÌNH CỦA BẠN</span><h2>Mỗi buổi, chắc thêm một phần</h2></div><a href="#ly-thuyet" class="text-link">Xem tất cả chủ đề →</a></div>
+        <div class="overview-grid"><article class="card continue-card"><span class="pill">BƯỚC TIẾP THEO</span><h3 id="next-topic">Bắt đầu từ tổng quan</h3><p id="next-description">Làm rõ các khái niệm trước khi bước vào bài tập.</p><div class="progress-track"><span id="reading-progress"></span></div><div class="progress-caption"><span id="progress-caption">0% chủ đề đã học</span><span>Học theo thứ tự tùy chọn</span></div><a id="continue-link" class="button primary" href="#ly-thuyet/1">Mở chủ đề <span>→</span></a></article><article class="card schedule-card"><div class="schedule-heading"><h3>Chọn nhịp ôn tập</h3><div class="segmented" role="group" aria-label="Lịch ôn tập"><button class="active" data-schedule="7">7 buổi</button><button data-schedule="2">2 buổi</button></div></div><ol id="schedule-list"></ol></article></div>
+        <div class="notice"><span aria-hidden="true">i</span><p>Bám 8 phần trong danh mục bài giảng lớp INT1313 bạn cung cấp. Chưa xác nhận cấu trúc và trọng số đề cuối kỳ hiện tại; các đề luyện được tự biên soạn.</p></div>
+      </section>
+
+      <section id="view-ly-thuyet" class="view" hidden>
+        <div class="eyebrow">ĐỌC HIỂU · LÀM MẪU · TỰ LUYỆN</div><div class="section-heading page-heading"><div><h1>Học theo chủ đề</h1><p>Chọn phần cần ôn. Mỗi chủ đề có ý chính, ví dụ và lỗi cần tránh.</p></div></div>
+        <div class="topic-layout"><div id="topic-list" class="topic-list" aria-label="Danh sách chủ đề"></div><article id="lesson" class="lesson card" aria-live="polite"></article></div>
+      </section>
+
+      <section id="view-trac-nghiem" class="view" hidden>
+        <div class="eyebrow">TỰ LÀM TRƯỚC · XEM GIẢI THÍCH SAU</div><div class="section-heading page-heading"><div><h1>Luyện trắc nghiệm</h1><p>Hai bộ câu hỏi tự biên soạn. Đáp án chỉ hiện sau khi nộp bài.</p></div><button id="new-quiz" class="button secondary" hidden>Chọn đề khác</button></div>
+        <div id="quiz-setup"><div class="exam-cards"><article class="card exam-card"><span class="pill">ĐỀ A</span><h2>Nắm chắc nền tảng</h2><p>ER, mô hình quan hệ, đại số, SQL và những bước đầu với khóa, chuẩn hóa.</p><div class="exam-meta">20 câu · 1 đáp án mỗi câu</div><button class="button primary start-quiz" data-exam="A">Bắt đầu đề A →</button></article><article class="card exam-card"><span class="pill neutral">ĐỀ B</span><h2>Kiểm tra hiểu sâu</h2><p>Tập trung vào các bẫy: khóa tối thiểu, NULL, “mọi”, BCNF và phép tách.</p><div class="exam-meta">20 câu · 1 đáp án mỗi câu</div><button class="button secondary start-quiz" data-exam="B">Bắt đầu đề B →</button></article></div><div class="notice"><span aria-hidden="true">i</span><p>Điểm trên trang là số câu đúng, không quy đổi thành điểm thi của trường. Sáu bài tự luận và thang điểm gợi ý nằm trong PDF.</p></div></div>
+        <div id="quiz-active" hidden><div id="quiz-result" class="result-banner" hidden aria-live="polite"></div><div class="quiz-layout"><article class="card question-card"><div class="question-top"><span id="quiz-caption" class="eyebrow"></span><button id="flag-question" class="flag-button" aria-pressed="false">☆ Đánh dấu</button></div><div class="progress-track"><span id="question-progress"></span></div><h2 id="question-text"></h2><fieldset id="answer-options"><legend class="sr-only">Chọn đáp án</legend></fieldset><div id="answer-explanation" hidden></div><div class="question-nav"><button id="previous-question" class="button secondary">← Câu trước</button><span id="answer-count"></span><button id="next-question" class="button primary">Câu tiếp →</button></div><p class="keyboard-hint">Phím 1-4 chọn đáp án · ← → chuyển câu</p></article><aside class="card quiz-map"><div class="schedule-heading"><h3>Bảng câu hỏi</h3><span id="exam-name" class="pill"></span></div><div id="question-grid"></div><div class="map-legend"><span><i class="answered-dot"></i>Đã chọn</span><span><i class="flag-dot"></i>Đánh dấu</span></div><button id="submit-quiz" class="button primary">Nộp bài</button><button id="review-wrong" class="button secondary" hidden>Xem câu cần ôn</button><p class="small">Bạn có thể rời trang và tiếp tục trên cùng trình duyệt.</p></aside></div></div>
+      </section>
+
+      <section id="view-tai-lieu" class="view" hidden>
+        <div class="eyebrow">ĐỌC TRÊN TRANG HOẶC TẢI VỀ</div><div class="section-heading page-heading"><div><h1>Tài liệu ôn tập</h1><p>Bản PDF 35 trang: lý thuyết, ví dụ, hai đề và đáp án giải thích.</p></div><a class="button primary" href="materials/On_thi_CSDL_PTIT_HCM.pdf" download>Tải PDF ↓</a></div>
+        <div class="pdf-toolbar"><span>Ôn thi Cơ sở dữ liệu · PTIT HCM</span><a class="text-link" href="materials/On_thi_CSDL_PTIT_HCM.pdf" target="_blank" rel="noopener">Mở PDF riêng ↗</a></div><iframe id="pdf-frame" title="PDF ôn thi Cơ sở dữ liệu PTIT HCM" data-src="materials/On_thi_CSDL_PTIT_HCM.pdf"></iframe><p class="small">Nếu điện thoại không hiển thị bản xem trước, chọn “Mở PDF riêng” hoặc “Tải PDF”.</p>
+        <details class="sources card"><summary>Nguồn tham khảo và phạm vi tài liệu</summary><p>Nội dung tự biên soạn, đối chiếu danh mục bài giảng Classroom và phần công khai của các tài liệu dưới đây. Các bản trên Studocu do người dùng đăng, chưa xác minh là ngân hàng đề chính thức của lớp.</p><ul><li><a href="https://www.studocu.vn/vn/document/hoc-vien-cong-nghe-buu-chinh-vien-thong/co-so-du-lieu/int1313-d23cqat01-n-n23dccn141-le-dinh-bao-bt-ch3/148975582" target="_blank" rel="noopener">Bài tập ER · INT1313 D23CQAT01-N</a></li><li><a href="https://www.studocu.vn/vn/document/hoc-vien-cong-nghe-buu-chinh-vien-thong/co-so-du-lieu/int1313-d23cqcn01-n-bai-tap-7-truy-van-sql-va-tao-view/141216739" target="_blank" rel="noopener">Bài tập SQL · INT1313 D23CQCN01-N</a></li><li><a href="https://www.studocu.com/vn/document/hoc-vien-cong-nghe-buu-chinh-vien-thong/co-so-du-lieu/bai-tap-phu-thuoc-ham-va-chuan-hoa-csdl/79905813" target="_blank" rel="noopener">Bài tập phụ thuộc hàm và chuẩn hóa · PTIT</a></li></ul><p>Bộ “350 câu” được nhắc trong PDF là tài liệu hệ đào tạo từ xa, không phải ngân hàng riêng đã xác nhận của PTIT HCM.</p></details>
+      </section>
+    </main>
+    <footer><span>Ôn CSDL · Học từng bước, hiểu từng dạng.</span><a href="https://github.com/ekt0810/on-thi-csdl-ptit-hcm" target="_blank" rel="noopener">Mã nguồn trên GitHub ↗</a></footer>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <noscript><div class="noscript">Bật JavaScript để dùng phần bài học và trắc nghiệm. Bạn vẫn có thể <a href="materials/On_thi_CSDL_PTIT_HCM.pdf">mở tài liệu PDF tại đây</a>.</div></noscript>
+</body>
+</html>
