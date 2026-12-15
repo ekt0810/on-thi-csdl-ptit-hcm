@@ -1,28 +1,18 @@
-# Ôn Cơ sở dữ liệu - PTIT HCM
+# Ôn Cơ sở dữ liệu · PTIT TP.HCM
 
-Trang ôn tập tĩnh bằng tiếng Việt, chạy trên GitHub Pages và không cần khóa AI.
+[Mở trang ôn thi](https://ekt0810.github.io/on-thi-csdl-ptit-hcm/) · [Sổ tay PDF](https://ekt0810.github.io/on-thi-csdl-ptit-hcm/materials/So-tay-CSDL-HK1.pdf)
 
-**Mở trang:** https://ekt0810.github.io/on-thi-csdl-ptit-hcm/
+Học kỳ I năm học 2026–2027. Theo đề cương gửi sinh viên, bài thi viết tự luận kéo dài 70 phút, được tham khảo tài liệu và không dùng thiết bị điện tử.
 
-- 8 chủ đề, ví dụ và lỗi thường gặp.
-- 2 đề trắc nghiệm, tổng cộng 40 câu; chấm điểm và giải thích sau khi nộp.
-- Đánh dấu câu hỏi, quay lại câu cần ôn, lưu tiến độ trên cùng trình duyệt.
-- PDF 35 trang, thêm 6 bài tự luận và lời giải.
+- Học theo bài 1, 2, 3, 4, 5 và 7 kèm số slide trọng tâm.
+- Luyện từ sơ đồ ER đến lược đồ quan hệ, đại số, SQL và kiểm tra ràng buộc.
+- Tự kiểm tra với 12 câu ngắn, 11 bài tập SQL và hai đề tự luận có hẹn giờ. Người học tự đối chiếu lời giải sau khi nộp.
+- In riêng trang 10 và 13 của sổ tay để làm hai đề trên giấy.
 
-Đây là tài liệu tự biên soạn, đối chiếu danh mục bài giảng INT1313 được cung cấp và nguồn tham khảo công khai. Không phải đề thi chính thức hoặc ngân hàng hiện hành được PTIT xác nhận. Nguồn chi tiết nằm trong PDF và mục Tài liệu trên trang.
+Ví dụ, đề luyện và lời giải do người biên soạn tự xây dựng. Cấu trúc hai đề luyện không phải cấu trúc thi chính thức.
 
-## Chạy trên máy
+Trang tĩnh dùng HTML, CSS và JavaScript, không cần khóa AI. Bài làm và tiến độ được lưu tại trình duyệt của người học. Xóa dữ liệu trang sẽ xóa tiến độ. Bản cũ được giữ riêng trong mục tài liệu.
 
-```sh
-python -m http.server 8000
-```
+## Chạy cục bộ
 
-Mở http://localhost:8000. Không có bước build, thư viện bên ngoài hoặc máy chủ ứng dụng. Dữ liệu tiến độ được lưu bằng `localStorage`; xóa dữ liệu trình duyệt sẽ xóa tiến độ. Không có đồng bộ giữa các thiết bị.
-
-## Cấu trúc
-
-- `index.html`, `styles.css`, `app.js`: giao diện và chức năng.
-- `data.js`: nội dung học, câu hỏi, đáp án và giải thích.
-- `materials/On_thi_CSDL_PTIT_HCM.pdf`: bản đọc và tải về.
-
-Đây là trang ôn thi độc lập, không phải bản cài của OpenMAIC. Muốn dùng giáo viên AI OpenMAIC cần triển khai ứng dụng đó cùng máy chủ và dịch vụ AI riêng.
+Chạy `python -m http.server 8000` trong thư mục này rồi mở [localhost](http://localhost:8000/). Dữ liệu bài học và đề nằm trong `data.js`. Mục `#ban-in` kết xuất nội dung để tạo sổ tay khổ A4.

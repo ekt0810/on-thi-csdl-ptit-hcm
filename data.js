@@ -1,637 +1,188 @@
-window.STUDY_DATA = {
-  "version": 1,
-  "exams": {
-    "A": [
-      {
-        "id": "A1",
-        "question": "Thay đổi chỉ mục nhưng giữ lược đồ logic minh họa tính nào?",
-        "options": [
-          "Độc lập dữ liệu vật lý",
-          "Độc lập dữ liệu logic",
-          "Toàn vẹn tham chiếu",
-          "Chuẩn hóa BCNF"
-        ],
-        "answer": 0,
-        "explanation": "Chỉ mục thuộc cách tổ chức lưu trữ, tức mức trong."
-      },
-      {
-        "id": "A2",
-        "question": "Lược đồ quan hệ và trạng thái quan hệ khác nhau chủ yếu ở đâu?",
-        "options": [
-          "Lược đồ là các dòng; trạng thái là các cột",
-          "Lược đồ mô tả cấu trúc; trạng thái là dữ liệu tại một thời điểm",
-          "Hai khái niệm đồng nhất",
-          "Trạng thái chỉ mô tả khóa"
-        ],
-        "answer": 1,
-        "explanation": "Cấu trúc là lược đồ; tập bộ tại thời điểm xét là trạng thái."
-      },
-      {
-        "id": "A3",
-        "question": "Một lớp có nhiều sinh viên; mỗi sinh viên thuộc đúng một lớp. FK MaLop thường đặt ở đâu?",
-        "options": [
-          "Chỉ trong LOP",
-          "Trong MON",
-          "Trong SV",
-          "Không cần FK"
-        ],
-        "answer": 2,
-        "explanation": "FK đặt phía N của quan hệ 1:N."
-      },
-      {
-        "id": "A4",
-        "question": "Quan hệ N:N giữa SV và MON, có điểm của mỗi cặp, nên ánh xạ thế nào?",
-        "options": [
-          "Đưa mọi mã môn vào một ô của SV",
-          "Tạo bảng kết hợp chứa MaSV, MaMon, Diem",
-          "Chỉ thêm Diem vào MON",
-          "Chỉ thêm Diem vào SV"
-        ],
-        "answer": 1,
-        "explanation": "Thuộc tính điểm thuộc cặp sinh viên - môn học."
-      },
-      {
-        "id": "A5",
-        "question": "R có khóa ứng viên A. Tập AB chắc chắn là gì?",
-        "options": [
-          "Một siêu khóa",
-          "Một khóa ứng viên khác",
-          "Một khóa ngoại",
-          "Một thuộc tính nguyên tố"
-        ],
-        "answer": 0,
-        "explanation": "Mọi tập chứa khóa là siêu khóa; AB không tối thiểu vì đã chứa A."
-      },
-      {
-        "id": "A6",
-        "question": "Khẳng định nào đúng về khóa chính trong SQL?",
-        "options": [
-          "Cho phép mọi giá trị NULL",
-          "Chỉ được có một cột",
-          "Có thể trùng nếu các cột khác khác nhau",
-          "Không trùng và không chứa NULL"
-        ],
-        "answer": 3,
-        "explanation": "Khóa chính có thể ghép nhưng phải duy nhất và không NULL."
-      },
-      {
-        "id": "A7",
-        "question": "Phép nào giữ các bộ thỏa điều kiện?",
-        "options": [
-          "Chiếu π",
-          "Chọn σ",
-          "Chia ÷",
-          "Đổi tên ρ"
-        ],
-        "answer": 1,
-        "explanation": "Phép chọn lọc bộ; phép chiếu lấy thuộc tính."
-      },
-      {
-        "id": "A8",
-        "question": "Để thực hiện R − S trong đại số quan hệ, yêu cầu nào cần có?",
-        "options": [
-          "R và S có cùng số bộ",
-          "R và S cùng khóa chính",
-          "R và S tương thích hợp",
-          "S là tập con R trong mọi trường hợp"
-        ],
-        "answer": 2,
-        "explanation": "Hai toán hạng phải có cấu trúc/miền tương thích theo quy ước."
-      },
-      {
-        "id": "A9",
-        "question": "Hai quan hệ R, S có lần lượt 3 và 4 bộ. Tích Descartes có bao nhiêu bộ?",
-        "options": [
-          "7",
-          "4",
-          "3",
-          "12"
-        ],
-        "answer": 3,
-        "explanation": "Mỗi bộ của R ghép với mọi bộ của S: 3 × 4 = 12."
-      },
-      {
-        "id": "A10",
-        "question": "π MaLop(SV) theo ngữ nghĩa tập hợp trên dữ liệu mẫu có mấy bộ?",
-        "options": [
-          "2",
-          "3",
-          "4",
-          "0"
-        ],
-        "answer": 0,
-        "explanation": "Chỉ có L1 và L2 xuất hiện trong SV; L3 chỉ có trong LOP."
-      },
-      {
-        "id": "A11",
-        "question": "Mệnh đề SQL nào lọc các nhóm sau GROUP BY?",
-        "options": [
-          "WHERE",
-          "HAVING",
-          "ORDER BY",
-          "DISTINCT"
-        ],
-        "answer": 1,
-        "explanation": "HAVING áp dụng điều kiện trên nhóm."
-      },
-      {
-        "id": "A12",
-        "question": "Trong LEFT JOIN từ LOP sang SV, muốn đếm đúng 0 cho lớp rỗng nên dùng?",
-        "options": [
-          "COUNT(*)",
-          "SUM(1)",
-          "COUNT(s.MaSV)",
-          "COUNT(l.MaLop)"
-        ],
-        "answer": 2,
-        "explanation": "Dòng mở rộng NULL không được COUNT(s.MaSV) tính vào."
-      },
-      {
-        "id": "A13",
-        "question": "Điều kiện SQL đúng để kiểm tra cột X bị thiếu giá trị là?",
-        "options": [
-          "X = NULL",
-          "X != NULL",
-          "X IN NULL",
-          "X IS NULL"
-        ],
-        "answer": 3,
-        "explanation": "NULL dùng IS NULL hoặc IS NOT NULL."
-      },
-      {
-        "id": "A14",
-        "question": "Với F={A → B, B → C}, A+ trên R(ABC) là?",
-        "options": [
-          "A",
-          "AB",
-          "ABC",
-          "BC"
-        ],
-        "answer": 2,
-        "explanation": "Từ A suy ra B, rồi từ B suy ra C."
-      },
-      {
-        "id": "A15",
-        "question": "Với R(ABCD), F={A → B, B → A, C → D}, tất cả khóa ứng viên là?",
-        "options": [
-          "AC và BC",
-          "A và B",
-          "C và D",
-          "AB và CD"
-        ],
-        "answer": 0,
-        "explanation": "C bắt buộc có; cần thêm A hoặc B để lấy đủ R."
-      },
-      {
-        "id": "A16",
-        "question": "Với F={A → BC, B → C}, FD nào dư sau khi tách vế phải?",
-        "options": [
-          "A → B",
-          "A → C",
-          "B → C",
-          "Không có FD nào dư"
-        ],
-        "answer": 1,
-        "explanation": "A → B và B → C đã suy ra A → C."
-      },
-      {
-        "id": "A17",
-        "question": "R(ABC), F={A → B, B → C}, khóa duy nhất A, R đã ở 1NF. Dạng chuẩn cao nhất là?",
-        "options": [
-          "1NF",
-          "3NF",
-          "2NF",
-          "BCNF"
-        ],
-        "answer": 2,
-        "explanation": "Không có phụ thuộc bộ phận vào khóa; B → C vi phạm 3NF."
-      },
-      {
-        "id": "A18",
-        "question": "Điều kiện cốt lõi của BCNF với FD không tầm thường X → Y là?",
-        "options": [
-          "Y luôn là khóa",
-          "X là siêu khóa",
-          "X chỉ có một thuộc tính",
-          "Y không có thuộc tính khóa"
-        ],
-        "answer": 1,
-        "explanation": "Mọi vế trái xác định không tầm thường phải là siêu khóa."
-      },
-      {
-        "id": "A19",
-        "question": "Trong TRC, ký hiệu ∃k có nghĩa gì?",
-        "options": [
-          "Không có k",
-          "Mọi k",
-          "Tồn tại k",
-          "Có đúng một k"
-        ],
-        "answer": 2,
-        "explanation": "∃ là tồn tại ít nhất một, không phải tồn tại duy nhất."
-      },
-      {
-        "id": "A20",
-        "question": "Có FK KQ.MaSV tham chiếu SV.MaSV, không khai báo xóa dây chuyền. Thao tác nào có thể gây vi phạm?",
-        "options": [
-          "Đổi HoTen sinh viên",
-          "Xóa kết quả của sinh viên",
-          "Đọc bảng SV",
-          "Xóa sinh viên đang có kết quả"
-        ],
-        "answer": 3,
-        "explanation": "Xóa bộ cha có thể để lại bộ con không còn đối tượng tham chiếu."
-      }
-    ],
-    "B": [
-      {
-        "id": "B1",
-        "question": "Khẳng định nào đúng về các khóa ứng viên?",
-        "options": [
-          "Chúng luôn có cùng số thuộc tính",
-          "Chúng là siêu khóa tối thiểu theo bao hàm",
-          "Chỉ khóa ngắn nhất mới là khóa ứng viên",
-          "Chúng luôn là khóa chính"
-        ],
-        "answer": 1,
-        "explanation": "Tối thiểu theo bao hàm không đồng nghĩa có số thuộc tính nhỏ nhất."
-      },
-      {
-        "id": "B2",
-        "question": "Thuộc tính nhiều số điện thoại của một sinh viên thường được chuyển thành?",
-        "options": [
-          "Một cột chứa danh sách phân cách dấu phẩy",
-          "Ba cột điện thoại cố định",
-          "Bảng riêng với mã sinh viên và số điện thoại",
-          "Không cần lưu"
-        ],
-        "answer": 2,
-        "explanation": "Bảng riêng biểu diễn thuộc tính đa trị mà không giới hạn số lượng tùy tiện."
-      },
-      {
-        "id": "B3",
-        "question": "Khóa bảng của một thực thể yếu thường gồm?",
-        "options": [
-          "Khóa chủ sở hữu và khóa bộ phận",
-          "Chỉ tên thực thể yếu",
-          "Chỉ khóa bộ phận trong mọi trường hợp",
-          "Mọi thuộc tính mô tả"
-        ],
-        "answer": 0,
-        "explanation": "Khóa bộ phận chỉ phân biệt trong phạm vi chủ sở hữu."
-      },
-      {
-        "id": "B4",
-        "question": "Quan hệ 1:1 ánh xạ bằng FK muốn chặn nhiều dòng cùng tham chiếu một đối tượng cần thêm gì?",
-        "options": [
-          "ORDER BY",
-          "GROUP BY",
-          "DEFAULT",
-          "UNIQUE"
-        ],
-        "answer": 3,
-        "explanation": "UNIQUE trên FK thể hiện phía tham chiếu có tối đa một dòng."
-      },
-      {
-        "id": "B5",
-        "question": "Phép kết tự nhiên so bằng nhau theo những cột nào?",
-        "options": [
-          "Chỉ khóa chính",
-          "Chỉ một cột đầu tiên",
-          "Mọi thuộc tính chung tên",
-          "Không so cột nào"
-        ],
-        "answer": 2,
-        "explanation": "Phải kiểm tra tất cả tên cột chung, tránh kết nhầm."
-      },
-      {
-        "id": "B6",
-        "question": "Một SELECT thông thường không có DISTINCT trong SQL có thể trả về?",
-        "options": [
-          "Dòng trùng",
-          "Chỉ các dòng duy nhất",
-          "Chỉ giá trị NULL",
-          "Luôn theo thứ tự khóa chính"
-        ],
-        "answer": 0,
-        "explanation": "SQL không tự loại trùng cho mọi SELECT."
-      },
-      {
-        "id": "B7",
-        "question": "Cách viết nào tìm sinh viên không có dòng kết quả tương ứng?",
-        "options": [
-          "INNER JOIN KQ",
-          "WHERE COUNT(*) = 0 không nhóm",
-          "NOT EXISTS với điều kiện khớp MaSV",
-          "ORDER BY MaSV DESC"
-        ],
-        "answer": 2,
-        "explanation": "Truy vấn con tương quan kiểm tra sự vắng mặt của dòng khớp."
-      },
-      {
-        "id": "B8",
-        "question": "CHECK(Diem BETWEEN 0 AND 10) nhưng không có NOT NULL có bảo đảm Diem không NULL không?",
-        "options": [
-          "Luôn bảo đảm",
-          "Không; cần ràng buộc NOT NULL nếu bắt buộc",
-          "Chỉ bảo đảm khi có ORDER BY",
-          "CHECK tự tạo khóa chính"
-        ],
-        "answer": 1,
-        "explanation": "CHECK có thể chấp nhận UNKNOWN khi Diem là NULL."
-      },
-      {
-        "id": "B9",
-        "question": "Suy diễn nào luôn đúng?",
-        "options": [
-          "AB → C suy ra A → C",
-          "A → B suy ra B → A",
-          "A → B và B → C suy ra A → C",
-          "A → BC suy ra B → C"
-        ],
-        "answer": 2,
-        "explanation": "Đây là luật bắc cầu; các suy diễn khác không đúng tổng quát."
-      },
-      {
-        "id": "B10",
-        "question": "R(ABCDE), F={AB → C, C → D, D → E}. (AB)+ là?",
-        "options": [
-          "AB",
-          "ABCD",
-          "ABCDE",
-          "CDE"
-        ],
-        "answer": 2,
-        "explanation": "AB lấy C, rồi D, rồi E."
-      },
-      {
-        "id": "B11",
-        "question": "Với F ở câu 10, khóa ứng viên duy nhất là?",
-        "options": [
-          "C",
-          "AB",
-          "D",
-          "AE"
-        ],
-        "answer": 1,
-        "explanation": "A, B không ở vế phải nên đều bắt buộc; AB đã xác định toàn bộ."
-      },
-      {
-        "id": "B12",
-        "question": "Trên R(ABCD), F={A → B, BC → D}, C+ là?",
-        "options": [
-          "C",
-          "CD",
-          "BCD",
-          "ABCD"
-        ],
-        "answer": 0,
-        "explanation": "Thiếu B nên không dùng được BC → D."
-      },
-      {
-        "id": "B13",
-        "question": "FD tầm thường là FD nào?",
-        "options": [
-          "A → B khi A khác B",
-          "AB → A",
-          "A → BC bất kỳ",
-          "A → D bất kỳ"
-        ],
-        "answer": 1,
-        "explanation": "Vế phải A nằm trong vế trái AB."
-      },
-      {
-        "id": "B14",
-        "question": "R(ABC), F={AB → C, C → B}; các khóa AB, AC. R ở 1NF. Kết luận đúng là?",
-        "options": [
-          "BCNF",
-          "Không đạt 2NF",
-          "Đạt 3NF nhưng không BCNF",
-          "Không thể có hai khóa"
-        ],
-        "answer": 2,
-        "explanation": "B là thuộc tính khóa nên C → B không vi phạm 3NF, nhưng C không là siêu khóa."
-      },
-      {
-        "id": "B15",
-        "question": "Tách R thành R1, R2. Điều kiện đủ và cần theo FD để không mất thông tin là?",
-        "options": [
-          "Giao hai lược đồ rỗng",
-          "R1 và R2 có số cột bằng nhau",
-          "Giao xác định R1 hoặc R2 theo F",
-          "Hai bảng có cùng số bộ"
-        ],
-        "answer": 2,
-        "explanation": "Điều kiện dùng bao đóng của tập thuộc tính giao."
-      },
-      {
-        "id": "B16",
-        "question": "BCNF luôn bảo đảm điều nào sau đây cho mọi phép tách?",
-        "options": [
-          "Bảo toàn mọi FD",
-          "Không có khóa ghép",
-          "Không có FK",
-          "Không khẳng định bảo toàn FD chỉ từ BCNF"
-        ],
-        "answer": 3,
-        "explanation": "BCNF là tính chất của lược đồ; phép tách BCNF có thể mất bảo toàn phụ thuộc."
-      },
-      {
-        "id": "B17",
-        "question": "Cách diễn tả “sinh viên đạt mọi môn bắt buộc” bằng phủ định là?",
-        "options": [
-          "Không tồn tại môn bắt buộc mà sinh viên không đạt",
-          "Tồn tại một môn đã đạt",
-          "Không tồn tại sinh viên",
-          "Có một môn không đạt"
-        ],
-        "answer": 0,
-        "explanation": "∀m P(m) tương đương ¬∃m ¬P(m), trong đúng miền xét."
-      },
-      {
-        "id": "B18",
-        "question": "Nếu MON không có môn 3 tín chỉ, truy vấn NOT EXISTS lồng nhau ở trang 12 trả về?",
-        "options": [
-          "Không sinh viên nào",
-          "Tất cả sinh viên",
-          "Chỉ sinh viên đã có điểm",
-          "Báo lỗi SQL"
-        ],
-        "answer": 1,
-        "explanation": "Không có phản ví dụ trong tập môn rỗng nên mọi sinh viên thỏa."
-      },
-      {
-        "id": "B19",
-        "question": "Đổi SV.MaSV đang được KQ tham chiếu có thể ảnh hưởng ràng buộc nào?",
-        "options": [
-          "Chỉ miền của HoTen",
-          "Chỉ thứ tự hiển thị",
-          "Tham chiếu KQ → SV",
-          "Không có ràng buộc nào"
-        ],
-        "answer": 2,
-        "explanation": "Sửa khóa được tham chiếu có thể làm FK cũ không còn khớp."
-      },
-      {
-        "id": "B20",
-        "question": "Đại số quan hệ và phép tính quan hệ khác nhau chủ yếu ở cách mô tả nào?",
-        "options": [
-          "Cả hai chỉ dùng SQL",
-          "Đại số dùng phép toán; phép tính dùng điều kiện logic",
-          "Phép tính chỉ cho dữ liệu số",
-          "Đại số không có phép kết"
-        ],
-        "answer": 1,
-        "explanation": "Một bên tổ hợp phép toán, một bên công thức xác định bộ cần lấy."
-      }
-    ]
-  },
-  "chapters": [
-    {
-      "id": 1,
-      "title": "Tổng quan về CSDL",
-      "short": "Tổng quan",
-      "description": "Phân biệt CSDL, hệ quản trị, lược đồ và các mức biểu diễn.",
-      "points": [
-        "CSDL là tập dữ liệu có liên quan, được tổ chức để lưu trữ và khai thác. Hệ quản trị CSDL là phần mềm tạo, truy vấn, cập nhật và quản lý CSDL.",
-        "Lược đồ là cấu trúc; trạng thái là dữ liệu tại một thời điểm. Thêm một dòng không đồng nghĩa thay đổi lược đồ.",
-        "Ba mức: ngoài (góc nhìn từng nhóm người dùng), khái niệm (logic chung), trong (lưu trữ vật lý).",
-        "Độc lập vật lý: đổi cách lưu trữ mà không phải đổi lược đồ khái niệm. Độc lập logic: đổi mức khái niệm nhưng duy trì được các góc nhìn ngoài nhờ ánh xạ phù hợp."
-      ],
-      "exampleTitle": "Nhận diện mức thay đổi",
-      "example": "Tạo chỉ mục để tăng tốc tra cứu MaSV, không thay đổi cấu trúc bảng SV. Đây là thay đổi mức trong; minh họa độc lập dữ liệu vật lý.",
-      "code": "Mức ngoài:       Sinh viên xem điểm của mình\nMức khái niệm:   SV, MON, KQ và các ràng buộc\nMức trong:       Tệp dữ liệu, trang, chỉ mục",
-      "mistake": "Giảm dư thừa không có nghĩa loại bỏ mọi giá trị lặp. Một MaLop xuất hiện ở nhiều sinh viên là bình thường.",
-      "check": "Một bảng được thêm cột Email làm thay đổi lược đồ hay chỉ trạng thái?",
-      "checkAnswer": "Thay đổi lược đồ vì cấu trúc bảng có thêm thuộc tính. Ngược lại, thêm một sinh viên với các cột sẵn có là thay đổi trạng thái."
-    },
-    {
-      "id": 2,
-      "title": "Mô hình thực thể - kết hợp",
-      "short": "ER và ánh xạ",
-      "description": "Tìm thực thể, quan hệ, bản số; chuyển ER thành bảng đúng khóa.",
-      "points": [
-        "Đọc đối tượng cần quản lý để xác định thực thể. Xác định thuộc tính và khóa trước khi nối quan hệ.",
-        "Hỏi cả hai chiều: một A liên quan tối đa bao nhiêu B, và ngược lại. Bản số 1:1, 1:N, N:N khác với tham gia bắt buộc hay tùy chọn.",
-        "1:N: thường đưa khóa phía 1 sang làm FK ở phía N. N:N: tạo bảng kết hợp, chứa khóa của hai bên và thuộc tính quan hệ.",
-        "Thuộc tính đa trị thường thành bảng riêng. Khóa thực thể yếu thường gồm khóa chủ sở hữu và khóa bộ phận."
-      ],
-      "exampleTitle": "Một sinh viên học nhiều môn",
-      "example": "SV và MON có quan hệ N:N. Điểm thuộc cặp sinh viên - môn, nên nằm trong KQ. Giả định mỗi cặp có một kết quả. Nếu lưu nhiều lần thi, cần thêm LanThi hoặc định danh sự kiện phù hợp.",
-      "code": "LOP(MaLop PK, TenLop)\nSV(MaSV PK, HoTen, MaLop FK NOT NULL)\nMON(MaMon PK, TenMon, SoTC)\nKQ(MaSV FK, MaMon FK, Diem)\nPK của KQ: (MaSV, MaMon)\n\nSDT_SV(MaSV FK, SoDT)\nPK của SDT_SV: (MaSV, SoDT)",
-      "mistake": "Không tự suy ra 1:N chỉ từ câu “nhân viên làm dự án”. Bản số phải đến từ yêu cầu, hoặc giả định được nêu rõ.",
-      "check": "Khóa (MaSV, MaMon) có đủ nếu một sinh viên thi lại cùng môn nhiều lần không?",
-      "checkAnswer": "Không đủ để phân biệt từng lần thi. Có thể dùng (MaSV, MaMon, LanThi) nếu LanThi được xác định trong phạm vi cặp sinh viên - môn."
-    },
-    {
-      "id": 3,
-      "title": "Mô hình dữ liệu quan hệ",
-      "short": "Quan hệ và khóa",
-      "description": "Khóa ứng viên, siêu khóa, PK, FK và ngữ nghĩa tập hợp.",
-      "points": [
-        "Bộ là dòng; thuộc tính là cột; miền là tập giá trị cho phép. Bậc là số thuộc tính; lực lượng là số bộ.",
-        "Siêu khóa xác định toàn bộ thuộc tính. Khóa ứng viên là siêu khóa tối thiểu theo bao hàm: không bỏ bớt được thuộc tính nào.",
-        "Khóa chính là một khóa ứng viên được chọn. Thuộc tính khóa nằm trong ít nhất một khóa ứng viên.",
-        "Khóa ngoại tham chiếu một khóa phù hợp ở bảng khác hoặc cùng bảng. Một FK thông thường không tự bảo đảm tính duy nhất ở bảng con."
-      ],
-      "exampleTitle": "Khóa và siêu khóa",
-      "example": "Nếu MaSV là khóa của SV, thì {MaSV, HoTen} là siêu khóa. Nó không phải khóa ứng viên, vì bỏ HoTen vẫn nhận diện được sinh viên.",
-      "code": "SV(MaSV, HoTen, MaLop)\nKhóa ứng viên: {MaSV}\nSiêu khóa:     {MaSV}, {MaSV, HoTen}, ...\nKhóa ngoại:    SV.MaLop tham chiếu LOP.MaLop",
-      "mistake": "Tối thiểu theo bao hàm không có nghĩa ít thuộc tính nhất trong mọi khóa. Hai khóa ứng viên có thể có độ dài khác nhau.",
-      "check": "SQL SELECT có tự loại dòng trùng như phép chiếu trong đại số quan hệ không?",
-      "checkAnswer": "Không. SELECT thông thường có thể giữ dòng trùng. Khi cần loại trùng, dùng DISTINCT. Không có ORDER BY thì không bảo đảm thứ tự kết quả."
-    },
-    {
-      "id": 4,
-      "title": "Đại số quan hệ",
-      "short": "Đại số quan hệ",
-      "description": "Chọn, chiếu, kết, hiệu và phép chia cho yêu cầu “mọi”.",
-      "points": [
-        "Chọn σ lọc dòng theo điều kiện. Chiếu π giữ cột, loại bộ trùng theo ngữ nghĩa tập hợp.",
-        "Hợp, giao và hiệu cần hai quan hệ tương thích hợp: cấu trúc, miền và tên được căn chỉnh theo quy ước.",
-        "Kết tự nhiên ⋈ so bằng nhau trên mọi cột chung tên. Kết điều kiện cho phép chỉ rõ điều kiện liên kết.",
-        "“Chưa từng” thường dùng tập ứng viên trừ tập đã có. “Tất cả” thường dùng chia hoặc loại các ứng viên còn thiếu một trường hợp."
-      ],
-      "exampleTitle": "Sinh viên đạt CSDL từ 8 trở lên",
-      "example": "Lọc KQ theo mã môn và điểm, kết SV qua MaSV, rồi chiếu mã và tên. Chỉ chiếu sau khi đã giữ đủ thuộc tính cần để lọc và kết.",
-      "code": "T ← σ MaMon='CSDL' ∧ Diem≥8 (KQ)\nKẾTQUẢ ← π MaSV,HoTen (SV ⋈ T)\n\nĐÃCÓ ← π MaSV (σ MaMon='CSDL' (KQ))\nCHƯACÓ ← π MaSV (SV) − ĐÃCÓ\n\nBẮTBUỘC ← π MaMon (σ SoTC=3 (MON))\nĐẠT ← π MaSV,MaMon (σ Diem≥5 (KQ))\nKẾTQUẢ_MÃ ← ĐẠT ÷ BẮTBUỘC",
-      "mistake": "Phép chia chuẩn lấy tập ứng viên từ quan hệ bị chia. Nếu tập môn rỗng, kết quả có thể khác cách xét toàn bộ SV bằng “không tồn tại phản ví dụ”. Nêu rõ tập ứng viên khi đề xét trường hợp này.",
-      "check": "R có 3 bộ, S có 4 bộ. Tích Descartes có bao nhiêu bộ?",
-      "checkAnswer": "3 × 4 = 12 bộ. Mỗi bộ của R kết hợp với từng bộ của S."
-    },
-    {
-      "id": 5,
-      "title": "Ngôn ngữ truy vấn SQL",
-      "short": "Truy vấn SQL",
-      "description": "JOIN, nhóm, NULL, truy vấn con và “không tồn tại phản ví dụ”.",
-      "points": [
-        "Thứ tự xử lý logic rút gọn: FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY. Không phải thứ tự thực thi vật lý bắt buộc.",
-        "WHERE lọc dòng trước nhóm; HAVING lọc nhóm. Muốn giữ bên trái không có dòng khớp, dùng LEFT JOIN và đặt điều kiện đúng ở ON.",
-        "COUNT(*) đếm dòng; COUNT(cột) bỏ NULL. Sau LEFT JOIN, đếm PK phía phải để nhận đúng 0 cho nhóm rỗng.",
-        "Dùng IS NULL, không dùng = NULL. NOT IN có bẫy khi tập con chứa NULL; NOT EXISTS biểu diễn trực tiếp việc không có dòng khớp."
-      ],
-      "exampleTitle": "Đếm sinh viên mỗi lớp và lấy sinh viên đạt mọi môn 3 tín chỉ",
-      "example": "Truy vấn 1 giữ cả lớp chưa có sinh viên. Truy vấn 2 đọc là “không có môn 3 tín chỉ nào mà sinh viên thiếu một kết quả đạt”. Nếu không có môn 3 tín chỉ, mọi SV đều thỏa truy vấn 2.",
-      "code": "SELECT l.MaLop, COUNT(s.MaSV) AS SoSV\nFROM LOP l\nLEFT JOIN SV s ON s.MaLop = l.MaLop\nGROUP BY l.MaLop;\n\nSELECT s.MaSV, s.HoTen FROM SV s\nWHERE NOT EXISTS (\n  SELECT 1 FROM MON m\n  WHERE m.SoTC = 3 AND NOT EXISTS (\n    SELECT 1 FROM KQ k\n    WHERE k.MaSV = s.MaSV\n      AND k.MaMon = m.MaMon\n      AND k.Diem >= 5\n  )\n);",
-      "mistake": "Đặt điều kiện k.MaMon trong WHERE sau LEFT JOIN có thể loại mất các dòng chưa có kết quả. CHECK(Diem BETWEEN 0 AND 10) không thay thế NOT NULL nếu điểm bắt buộc có giá trị.",
-      "check": "Phòng/lớp không có dòng con, COUNT(*) sau LEFT JOIN trả về 0 hay 1?",
-      "checkAnswer": "Thông thường có một dòng mở rộng NULL, nên COUNT(*) trả về 1. COUNT(PK của bảng con) trả về 0."
-    },
-    {
-      "id": 6,
-      "title": "Phép tính quan hệ",
-      "short": "Phép tính quan hệ",
-      "description": "Biến bộ, biến miền, lượng từ và biểu thức an toàn.",
-      "points": [
-        "Đại số mô tả chuỗi phép toán; phép tính quan hệ mô tả tính chất logic của kết quả.",
-        "TRC dùng biến bộ; DRC dùng biến miền. ∃ là tồn tại ít nhất một; ∀ là mọi phần tử trong miền xét.",
-        "P ⇒ Q tương đương ¬P ∨ Q. “Mọi” có thể viết thành “không tồn tại phản ví dụ”.",
-        "Kết quả cần được giới hạn bởi dữ liệu trong quan hệ hoặc hằng số liên quan; tránh công thức trả ra phần bù không bị chặn."
-      ],
-      "exampleTitle": "Sinh viên có ít nhất một kết quả đạt",
-      "example": "Biến s phải thuộc SV. Biến k thuộc KQ, liên kết cùng MaSV và điểm từ 5. Nếu thiếu điều kiện k.MaSV = s.MaSV, một kết quả đạt của người khác có thể làm sai toàn bộ truy vấn.",
-      "code": "{ s | SV(s) ∧ ∃k (KQ(k)\n      ∧ k.MaSV = s.MaSV ∧ k.Diem ≥ 5) }\n\nDRC: mã, tên sinh viên lớp L1\n{ <ma, ten> | ∃lop\n  (SV(ma, ten, lop) ∧ lop = 'L1') }",
-      "mistake": "∃ không có nghĩa “tồn tại đúng một”. Ký pháp và quy tắc an toàn có thể được trình bày khác nhau theo giáo trình; cần giữ đúng miền và điều kiện liên kết.",
-      "check": "Có sinh viên không có kết quả nào. Người đó có thỏa “tồn tại kết quả đạt” không?",
-      "checkAnswer": "Không. Không có k nào thỏa các điều kiện. Điều này khác với các mệnh đề dùng “mọi” trên tập rỗng."
-    },
-    {
-      "id": 7,
-      "title": "Ràng buộc toàn vẹn",
-      "short": "Ràng buộc toàn vẹn",
-      "description": "Miền, thực thể, tham chiếu và thao tác có thể gây vi phạm.",
-      "points": [
-        "Miền: Diem trong [0,10], SoTC nguyên dương. Thực thể: PK duy nhất và không NULL. Tham chiếu: FK phải có đối tượng được tham chiếu phù hợp.",
-        "Với FK KQ.MaSV → SV.MaSV, thêm/sửa MaSV ở KQ có thể vi phạm. Xóa/sửa khóa MaSV ở SV cũng có thể gây vi phạm.",
-        "Xóa ở bảng con không tự gây mồ côi theo FK đó. Sửa HoTen không đổi khóa nên không ảnh hưởng chính FK này.",
-        "Hành vi khi xóa/sửa bộ cha phụ thuộc RESTRICT/NO ACTION/CASCADE/SET NULL và ràng buộc đi kèm. Không tự mặc định xóa dây chuyền."
-      ],
-      "exampleTitle": "Thêm điểm cho sinh viên chưa tồn tại",
-      "example": "KQ(S99, CSDL, 7) có điểm hợp lệ nhưng vi phạm tham chiếu nếu SV không có S99. Phải kiểm tra độc lập từng ràng buộc.",
-      "code": "CONSTRAINT PK_KQ PRIMARY KEY (MaSV, MaMon)\nCONSTRAINT FK_KQ_SV FOREIGN KEY (MaSV)\n  REFERENCES SV(MaSV)\nDiem DECIMAL(4,2) NOT NULL\nCONSTRAINT CK_DIEM CHECK (Diem BETWEEN 0 AND 10)",
-      "mistake": "Ví dụ ở trên là các mảnh khai báo minh họa; xem câu CREATE TABLE hoàn chỉnh trong PDF. Một CHECK đơn giản trên dòng thường không đủ diễn tả ràng buộc liên nhiều bảng.",
-      "check": "Xóa sinh viên đang có dòng KQ có chắc luôn xóa được không?",
-      "checkAnswer": "Không. Phải xem chính sách FK và các ràng buộc khác. Nếu không có hành động xử lý phù hợp, hệ quản trị thường từ chối thao tác làm mất tham chiếu."
-    },
-    {
-      "id": 8,
-      "title": "Phụ thuộc hàm và chuẩn hóa",
-      "short": "FD, khóa, chuẩn hóa",
-      "description": "Bao đóng, khóa ứng viên, phủ tối thiểu và phép tách.",
-      "points": [
-        "X → Y: hai bộ bằng nhau trên X phải bằng nhau trên Y trong mọi trạng thái hợp lệ. Không suy ngược Y → X khi đề không cho.",
-        "Tính X⁺: bắt đầu T=X; nếu U⊆T với U→V thì thêm V; lặp đến khi không đổi. X là siêu khóa khi X⁺ chứa mọi thuộc tính.",
-        "Tìm tất cả khóa: thuộc tính không ở vế phải bắt buộc có; thử thêm thuộc tính còn lại và kiểm tra tối thiểu. Không chỉ tìm một khóa rồi dừng.",
-        "Phủ tối thiểu: tách vế phải, rút thuộc tính dư ở vế trái, loại FD dư. Khi thử bỏ FD, tính bao đóng trên tập đã loại FD đó.",
-        "3NF: mọi FD không tầm thường X→A có X là siêu khóa hoặc A là thuộc tính khóa. BCNF yêu cầu X là siêu khóa.",
-        "Không mất thông tin khác bảo toàn FD. Với tách hai bảng: giao xác định toàn bộ ít nhất một bảng theo F là điều kiện không mất thông tin."
-      ],
-      "exampleTitle": "Bao đóng, khóa và dạng chuẩn",
-      "example": "R(ABCD), F={A→B, B→C, A→D}. A⁺=ABCD. A bắt buộc vì không ở vế phải, nên khóa duy nhất A. R ở 1NF thì đạt 2NF, nhưng B→C vi phạm 3NF. Tách BC và ABD: không mất thông tin do giao B xác định BC; bảo toàn FD; hai bảng đều BCNF.",
-      "code": "A⁺: {A} → {A,B} → {A,B,C} → {A,B,C,D}\n\nVí dụ nhiều khóa:\nR(ABCD), F={A→B, B→A, C→D}\nC bắt buộc. AC⁺=ABCD, BC⁺=ABCD.\nTất cả khóa: AC và BC.\n\n3NF nhưng không BCNF:\nR(ABC), F={AB→C, C→B}\nKhóa: AB, AC. C→B vi phạm BCNF.\nTách CB, AC: không mất thông tin,\nnhưng không bảo toàn AB→C.",
-      "mistake": "AB→C cần cả A và B, không tách vế trái thành A→C, B→C. Có thể tách vế phải A→BC thành A→B, A→C. Tìm mọi khóa trước khi xác định thuộc tính khóa và dạng chuẩn.",
-      "check": "Nếu X⁺=R, đã đủ kết luận X là khóa ứng viên chưa?",
-      "checkAnswer": "Chưa. Chỉ kết luận X là siêu khóa. Cần chứng minh không có tập con thực sự nào của X vẫn xác định toàn bộ R."
-    }
-  ]
-};
+'use strict';
+const slides = [
+ ['1','32–39','Mô hình dữ liệu'],
+ ['2','8–25, 27–42','Thực thể, thuộc tính, khóa, mối kết hợp và bản số'],
+ ['3','13–28, 30–34','Mô hình quan hệ, các loại khóa và chuyển đổi ER'],
+ ['4','17–30, 44–52','Phép chọn, chiếu và kết'],
+ ['5','15–19, 42, 61–62','Khai báo ràng buộc, DISTINCT và ORDER BY'],
+ ['5','73–95, 97–110','Truy vấn lồng, thống kê, GROUP BY và HAVING'],
+ ['5','119–121, 133–141','Kết nối, DELETE và UPDATE'],
+ ['7','11–18','Các loại ràng buộc toàn vẹn']
+];
+const scenario = 'Mỗi lớp có mã và tên, có thể chưa có sinh viên. Mỗi sinh viên có mã, họ tên và thuộc đúng một lớp. Mỗi môn có mã, tên và số tín chỉ. Một sinh viên có thể đăng ký nhiều môn, một môn có thể chưa có ai hoặc có nhiều người đăng ký. Mỗi cặp sinh viên và môn chỉ được đăng ký một lần. Ngày đăng ký bắt buộc. Điểm từ 0 đến 10. Khi chưa chấm, điểm để NULL.';
+const schema = [
+ ['LOP','MaLop','TenLop'],['SV','MaSV','HoTen, MaLop'],['MON','MaMon','TenMon, SoTC'],['DK','MaSV, MaMon','NgayDK, Diem']
+];
+const refs='SV.MaLop → LOP.MaLop bắt buộc NOT NULL. DK.MaSV → SV.MaSV và DK.MaMon → MON.MaMon đều không được NULL vì nằm trong khóa chính ghép.';
+const sample='L1 có An (S1), Bình (S2). L2 có Chi (S3). L3 chưa có sinh viên. Các mã CSDL, CTDL ứng với môn 3 tín chỉ, MMT có 2. An đăng ký CSDL được 8 và CTDL được 6. Bình đăng ký CSDL được 4 và CTDL chưa có điểm. Chi chưa đăng ký môn nào.';
+const sql=[
+ ['Lọc và sắp xếp','Lấy mã sinh viên cùng điểm CSDL từ 5 đến 10. Điểm cao trước, trùng điểm thì mã tăng dần.',
+ `SELECT MaSV, Diem
+FROM DK
+WHERE MaMon = 'CSDL' AND Diem BETWEEN 5 AND 10
+ORDER BY Diem DESC, MaSV ASC;`,
+ 'BETWEEN lấy cả hai đầu mút. Chỉ S1 đạt điều kiện với điểm 8. Nếu lọc hai môn, viết (MaMon = \'CSDL\' OR MaMon = \'CTDL\') AND Diem >= 5 để tránh sai do thứ tự ưu tiên.'],
+ ['Loại trùng','Liệt kê mã sinh viên đã đăng ký ít nhất một môn, mỗi mã xuất hiện một lần.',
+ `SELECT DISTINCT MaSV FROM DK;`,'Kết quả gồm S1 và S2. DISTINCT xét cả tổ hợp cột được chọn. Thêm MaMon sẽ làm thay đổi ý nghĩa.'],
+ ['Kết nhiều bảng','Liệt kê họ tên và tên các môn 3 tín chỉ mà sinh viên lớp L1 đã đăng ký.',
+ `SELECT s.HoTen, m.TenMon
+FROM SV s INNER JOIN DK d ON d.MaSV = s.MaSV
+INNER JOIN MON m ON m.MaMon = d.MaMon
+WHERE s.MaLop = 'L1' AND m.SoTC = 3;`,
+ 'Đi qua DK vì SV và MON không nối trực tiếp với nhau. Có bốn lượt đăng ký thỏa mãn, kể cả lượt chưa có điểm.'],
+ ['Giữ nhóm rỗng','Đếm sinh viên từng lớp, kể cả lớp chưa có sinh viên.',
+ `SELECT l.MaLop, l.TenLop, COUNT(s.MaSV) AS SiSo
+FROM LOP l LEFT JOIN SV s ON s.MaLop = l.MaLop
+GROUP BY l.MaLop, l.TenLop;`,
+ 'L1 có 2, L2 có 1, L3 có 0. COUNT(*) sẽ đếm cả dòng có các cột bên phải là NULL của L3. Nếu chỉ đếm SV thỏa điều kiện, đặt điều kiện phía SV trong ON để giữ lớp rỗng.'],
+ ['Thống kê có điều kiện','Với môn có ít nhất hai điểm đã chấm, xuất số điểm, tổng, trung bình, thấp nhất và cao nhất.',
+ `SELECT MaMon, COUNT(Diem) AS SoDiem, SUM(Diem) AS Tong,
+       AVG(Diem) AS TB, MIN(Diem) AS Thap, MAX(Diem) AS Cao
+FROM DK
+GROUP BY MaMon
+HAVING COUNT(Diem) >= 2;`,
+ 'Chỉ CSDL thỏa với 2 điểm, tổng 12, trung bình 6, thấp nhất 4 và cao nhất 8. COUNT(Diem) bỏ NULL. WHERE lọc từng dòng trước khi nhóm, HAVING lọc các nhóm.'],
+ ['So sánh với trung bình','Tìm sinh viên có điểm CSDL cao hơn trung bình của chính môn CSDL.',
+ `SELECT MaSV, Diem FROM DK
+WHERE MaMon = 'CSDL'
+  AND Diem > (SELECT AVG(Diem) FROM DK
+              WHERE MaMon = 'CSDL');`,
+ 'Trung bình là 6 nên lấy S1. Truy vấn con phải lọc cùng môn. Không viết AVG trực tiếp trong WHERE của cùng cấp truy vấn.'],
+ ['Kiểm tra tồn tại','Tìm sinh viên có ít nhất một môn đạt 8 điểm trở lên.',
+ `SELECT s.MaSV, s.HoTen FROM SV s
+WHERE EXISTS (SELECT 1 FROM DK d
+              WHERE d.MaSV = s.MaSV AND d.Diem >= 8);`,
+ 'Chỉ An thỏa. d.MaSV = s.MaSV liên kết truy vấn con với từng sinh viên đang xét.'],
+ ['Tìm đối tượng chưa có liên hệ','Lấy sinh viên chưa từng đăng ký CSDL.',
+ `SELECT s.MaSV, s.HoTen FROM SV s
+WHERE NOT EXISTS (SELECT 1 FROM DK d
+                  WHERE d.MaSV = s.MaSV AND d.MaMon = 'CSDL');`,
+ 'Chỉ Chi thỏa. Lọc một dòng có MaMon khác CSDL có thể lấy nhầm người học cả hai môn và bỏ sót người chưa đăng ký gì.'],
+ ['Cập nhật đúng dòng','Ghi 7 điểm cho lượt đăng ký CTDL chưa chấm của S2.',
+ `UPDATE DK SET Diem = 7
+WHERE MaSV = 'S2' AND MaMon = 'CTDL' AND Diem IS NULL;`,
+ 'Lọc đủ hai cột của khóa ghép và giữ điều kiện chưa chấm. Nếu đã có điểm, câu lệnh không sửa dòng nào.'],
+ ['Xóa có điều kiện','Hủy đăng ký CTDL của S2 nếu chưa có điểm. Xét độc lập với câu cập nhật.',
+ `DELETE FROM DK
+WHERE MaSV = 'S2' AND MaMon = 'CTDL' AND Diem IS NULL;`,
+ 'Chỉ xóa quan hệ đăng ký. Trên giấy, thử thay DELETE bằng SELECT * và giữ WHERE để hình dung đúng các dòng bị tác động.'],
+ ['Khai báo ràng buộc','Tạo bảng DK. Các mã tham chiếu đã là khóa chính kiểu VARCHAR(12). Ngày đăng ký bắt buộc, điểm có thể trống.',
+ `CREATE TABLE DK (
+  MaSV VARCHAR(12) NOT NULL,
+  MaMon VARCHAR(12) NOT NULL,
+  NgayDK DATE NOT NULL,
+  Diem DECIMAL(4,2) CHECK (Diem BETWEEN 0 AND 10),
+  PRIMARY KEY (MaSV, MaMon),
+  FOREIGN KEY (MaSV) REFERENCES SV(MaSV),
+  FOREIGN KEY (MaMon) REFERENCES MON(MaMon)
+);`,
+ 'Mỗi cặp chỉ xuất hiện một lần. Nếu đề bắt buộc điểm, phải thêm NOT NULL. CHECK cho phép kết quả UNKNOWN khi Diem là NULL.']
+];
+const lessons=[
+ {n:1,title:'Mô hình dữ liệu',intro:'Phân biệt ba mức mô hình và giải thích vai trò trong thiết kế.',blocks:[
+ ['Mô hình dữ liệu gồm những gì?','Mô hình dữ liệu là hệ khái niệm dùng để mô tả cấu trúc dữ liệu, các ràng buộc và thao tác trên dữ liệu. Ví dụ với quản lý lớp, ta mô tả sinh viên và lớp, quy định mỗi sinh viên thuộc đúng một lớp, rồi xác định thao tác như tra cứu sĩ số.'],
+ ['Ba mức trong cùng một bài toán',[
+ 'Mức quan niệm diễn tả nghiệp vụ bằng thực thể, thuộc tính và mối kết hợp. Ví dụ SINHVIEN thuộc LOP. Người thiết kế dùng mô hình này để kiểm tra yêu cầu với người dùng.',
+ 'Mức cài đặt biểu diễn dữ liệu theo mô hình mà hệ quản trị hỗ trợ. Ví dụ dùng bảng SV với cột MaLop tham chiếu bảng LOP để hiện thực liên kết.',
+ 'Mức vật lý mô tả cách lưu và truy xuất dữ liệu. Ví dụ tổ chức tệp và lập chỉ mục cho MaLop để hỗ trợ tra cứu theo lớp.']],
+ ['Cách viết câu phân biệt','Nêu khái niệm, chọn một tiêu chí phân biệt rồi minh họa bằng cùng một ví dụ ở từng mức. Đề cương hỏi ba mức của mô hình dữ liệu. Hãy dùng đúng các tên quan niệm, cài đặt và vật lý.']
+ ],drills:[['Một cửa hàng quản lý khách hàng và đơn hàng. Minh họa ba mức mô hình dữ liệu.','Quan niệm mô tả khách hàng đặt đơn. Cài đặt có KH(MaKH, TenKH) và DON(MaDon, MaKH) với khóa ngoại MaKH. Vật lý có thể tạo chỉ mục DON.MaKH để hỗ trợ tra cứu đơn theo khách.'],['“Mỗi sinh viên thuộc đúng một lớp” thuộc thành phần nào?','Đó là ràng buộc nghiệp vụ. Hai tập thực thể và mối kết hợp mô tả cấu trúc. Việc thêm sinh viên là thao tác.']]},
+ {n:2,title:'Thực thể và mối kết hợp',intro:'Đọc bản số (min, max), tìm thuộc tính và vẽ sơ đồ ER.',blocks:[
+ ['Từ đối tượng cụ thể đến tập thực thể','An có mã S1 là một thực thể. SV là tập các thực thể sinh viên cùng loại. HoTen mô tả sinh viên, MaSV là khóa phân biệt từng người. Đăng ký là mối kết hợp nối sinh viên với môn.'],
+ ['Hai cách phân loại thuộc tính',['Đơn và phức hợp xét khả năng chia nhỏ có ý nghĩa. MaSV là đơn. Địa chỉ có thể tách thành số nhà, đường và phường nên là phức hợp khi cần quản lý từng phần.','Đơn trị và đa trị xét số giá trị trên mỗi thực thể. Một ngày sinh là đơn trị. Danh sách số điện thoại có thể đa trị. Một thuộc tính phức hợp vẫn có thể đơn trị.']],
+ ['Đọc bản số ở từng đầu','Cặp (min, max) sát thực thể X cho biết một X tham gia ít nhất và nhiều nhất bao nhiêu lần. Min 0 là tùy chọn, min 1 là bắt buộc. Max ở hai đầu cho biết 1–1, 1–N hay N–N. Ví dụ mỗi người có tối đa một thẻ và mỗi thẻ thuộc đúng một người là 1–1, với (0,1) ở người và (1,1) ở thẻ.'],
+ ['Bài toán xuyên suốt',scenario],['Sơ đồ ER mẫu','ER'],
+ ['Cách kiểm tra hình','Đọc từ SV sang LOP rồi đọc ngược lại. Một SV thuộc đúng một lớp, một lớp có từ 0 đến nhiều SV. Hai đầu Đăng ký đều (0,N). NgayDK và Diem phụ thuộc vào cặp SV và MON, nên nối với mối kết hợp Đăng ký.']
+ ],drills:[['Nếu mọi môn đều phải có ít nhất một người đăng ký thì đầu nào thay đổi?','Ở mối kết hợp Đăng ký, phía MON chuyển từ (0,N) thành (1,N). Phía SV không đổi.'],['Nếu một người thi nhiều lần thì điểm còn là thuộc tính duy nhất của cặp SV và MON không?','Không. Cần phân biệt từng lần thi, chẳng hạn thêm thực thể lần thi và dùng số lần trong định danh.']]},
+ {n:3,title:'Quan hệ và chuyển đổi ER',intro:'Xác định khóa, đích tham chiếu và khóa ngoại bắt buộc.',blocks:[
+ ['Lược đồ và thể hiện','Quan hệ là tập các bộ trên một tập thuộc tính. Mỗi thuộc tính có miền giá trị cho phép. SV(MaSV, HoTen, MaLop) là lược đồ. Tập các dòng sinh viên ở thời điểm đang xét là thể hiện. Một bộ cụ thể là (S1, An, L1).'],
+ ['Đặc trưng cần nêu','Các bộ phân biệt, thứ tự bộ và cách sắp xếp cột không làm thay đổi nghĩa khi nhận diện theo tên thuộc tính. Mỗi thuộc tính có tên phân biệt trong lược đồ. Mỗi ô mang một giá trị nguyên tử thuộc miền tương ứng trong mô hình quan hệ cơ bản.'],
+ ['Phân biệt năm loại khóa',['Siêu khóa xác định duy nhất mỗi bộ. Nếu MaSV duy nhất thì (MaSV, HoTen) là siêu khóa.','Khóa ứng viên là siêu khóa tối thiểu theo bao hàm. Bỏ bất kỳ thuộc tính nào của nó đều mất tính duy nhất. MaSV là một ví dụ.','Khóa chính là một khóa ứng viên được chọn. Khóa chính ghép gồm nhiều thuộc tính, ví dụ (MaSV, MaMon) của DK. Từng cột trong cặp có thể lặp, cả cặp không được trùng.','Khóa ngoại dùng để tham chiếu một khóa phù hợp ở bảng đích và có thể lặp. Một cột có thể vừa là thành phần của khóa chính vừa là khóa ngoại.']],
+ ['Ba bước chuyển sơ đồ bài 2',['Mỗi tập thực thể thành một quan hệ. Chọn định danh làm khóa chính.','Với 1–N, đưa khóa phía 1 sang phía N. Nếu mỗi thực thể phía N phải gắn với đúng một thực thể phía 1, khai báo FK đó NOT NULL.','Với N–N, tạo bảng nối có hai FK cùng thuộc tính mối kết hợp. Chọn cặp FK làm khóa nếu mỗi cặp chỉ xuất hiện một lần.']],
+ ['Bài giải với khóa chính gạch chân','SCHEMA'],['Quy ước trình bày','Gạch chân nét liền các cột khóa chính. Khóa ngoại có thể ghi bằng mũi tên, gạch chân nét đứt hoặc ghi chú. Luôn ghi rõ đích tham chiếu và giữ cùng cách viết suốt bài.']
+ ],drills:[['Lớp có thể trống có làm cho SV.MaLop được NULL không?','Không. SV.MaLop bắt buộc do mỗi sinh viên phải thuộc đúng một lớp. Lớp chưa có sinh viên chỉ có nghĩa là không có dòng SV tham chiếu lớp đó.'],['Có thể lấy HoTen làm khóa vì dữ liệu mẫu không trùng tên không?','Không đủ căn cứ. Cần một quy tắc duy nhất áp dụng cho mọi thể hiện hợp lệ.']]},
+ {n:4,title:'Đại số quan hệ',intro:'Viết biểu thức chọn, chiếu và kết với đúng cột đầu ra.',blocks:[
+ ['Dữ kiện dùng chung','SCHEMA'],['Thử kết quả bằng dữ liệu nhỏ',sample],
+ ['Đọc yêu cầu theo ba câu hỏi',['Cần lấy dòng nào? Dùng σ để chọn bộ thỏa điều kiện.','Cần những bảng nào? Dùng ⋈ với điều kiện so khớp khóa. Kết tự nhiên so bằng nhau trên tất cả cột cùng tên.','Đề đòi cột nào? Dùng π lấy đúng các thuộc tính ấy. Kết quả theo ngữ nghĩa tập hợp sẽ bỏ bộ trùng.']],
+ ['Một bảng · lấy mã và tên sinh viên lớp L1',{code:"π[MaSV, HoTen] (σ[MaLop = 'L1'] (SV))",note:'Chọn trước, chiếu sau. Giữ MaLop để lọc. Được (S1, An) và (S2, Bình). Ngoặc vuông chỉ phần chỉ số.'}],
+ ['Nhiều bảng · lấy mã và tên người có điểm CSDL từ 5',{code:"T ← σ[MaMon = 'CSDL' ∧ Diem ≥ 5] (DK)\nU ← SV ⋈[SV.MaSV = T.MaSV] T\nKQ ← π[SV.MaSV, HoTen] (U)",note:'Giữ MaSV để nối hai bảng. Kết quả chỉ có (S1, An). Nếu dùng kết tự nhiên, SV và T ở đây chỉ trùng tên cột MaSV.'}],
+ ['Ba bảng · tên môn mà sinh viên L1 đã đăng ký',{code:"A ← σ[MaLop = 'L1'] (SV)\nB ← A ⋈[A.MaSV = DK.MaSV] DK\nC ← B ⋈[B.MaMon = MON.MaMon] MON\nKQ ← π[TenMon] (C)",note:'DK là bảng nối. Chiếu đúng TenMon, dù có nhiều sinh viên đăng ký cùng môn. B.MaMon đến từ DK.'}]
+ ],drills:[['Viết biểu thức lấy tên các môn có đúng 3 tín chỉ.','π[TenMon] (σ[SoTC = 3] (MON)). Không chiếu thêm MaMon nếu đề chỉ yêu cầu tên.'],['Vì sao không chiếu mỗi HoTen trước khi kết SV với DK?','Sẽ mất MaSV dùng để kết.']]},
+ {n:5,title:'Truy vấn SQL',intro:'Luyện 11 nhóm kiến thức từ SELECT đến khai báo ràng buộc.',blocks:[
+ ['Lược đồ dùng chung','SCHEMA'],['Dữ liệu để tự đối chiếu',sample],
+ ['Nhận dạng yêu cầu',['Cần các dòng khớp ở cả hai bảng thì dùng INNER JOIN. Cần giữ cả đối tượng chưa có dữ liệu liên quan thì bắt đầu từ bảng chứa mọi đối tượng rồi LEFT JOIN.','Lọc từng dòng bằng WHERE. Lọc theo COUNT, SUM, AVG, MIN hoặc MAX của nhóm bằng HAVING. Nhóm theo mã và các cột mô tả cần xuất, tránh gộp nhầm người trùng tên.','“Chưa từng” thường dùng NOT EXISTS. “Cao hơn trung bình” dùng truy vấn con lấy AVG với đúng phạm vi.','Đối chiếu đủ 11 nhóm trong đề cương gồm truy vấn cơ bản, điều kiện, loại trùng, sắp xếp, kết bảng, hàm thống kê, gom nhóm, truy vấn lồng, cập nhật, xóa và khai báo ràng buộc.']],
+ ['Luyện viết SQL','SQL']
+ ],drills:[['Dùng WHERE COUNT(*) >= 2 được không?','Không ở cùng cấp nhóm. Dùng GROUP BY rồi HAVING COUNT(*) >= 2. WHERE chạy ở bước lọc dòng trước khi nhóm.'],['Đếm số lượt đăng ký và số lượt đã có điểm khác nhau thế nào?','Trong DK, COUNT(*) đếm mọi lượt, COUNT(Diem) chỉ đếm lượt có điểm. Trong ví dụ lần lượt là 4 và 3.']]},
+ {n:7,title:'Ràng buộc toàn vẹn',intro:'Tìm quy tắc bị vi phạm, nêu hậu quả và đề xuất cách xử lý.',blocks:[
+ ['Lược đồ đang xét','SCHEMA'],['Dữ liệu mẫu',sample],
+ ['Bốn nhóm ràng buộc',['Miền giá trị giới hạn kiểu và khoảng hợp lệ, ví dụ điểm từ 0 đến 10. CHECK (Diem BETWEEN 0 AND 10) kiểm tra khoảng.','Khóa chính phân biệt từng bộ. Các cột của khóa chính không được NULL và không được trùng cả tổ hợp.','Toàn vẹn tham chiếu đòi hỏi mã tham chiếu khác NULL phải khớp một khóa ở bảng đích.','NOT NULL bắt buộc có giá trị. Một khóa ngoại đơn được phép bỏ trống hay không phụ thuộc vào nghiệp vụ và ràng buộc đi kèm.']],
+ ['Thêm một đăng ký cho S9 chưa có trong SV','Vi phạm FK DK.MaSV. Nếu chấp nhận sẽ có đăng ký không xác định được sinh viên. Từ chối dòng, sửa về mã hợp lệ hoặc tạo sinh viên hợp lệ trước khi thêm DK.'],
+ ['Sửa điểm của S1 môn CSDL thành 12','Vi phạm miền giá trị. Kết quả sai sẽ ảnh hưởng thống kê. Dùng CHECK giới hạn điểm và từ chối cập nhật. Đặt Diem thành NULL được phép trong bài này vì có thể chưa chấm.'],
+ ['Xóa lớp L1 hoặc đổi mã lớp khi SV còn dùng L1','Vi phạm tham chiếu nếu giữ nguyên các dòng SV. Có thể từ chối thao tác hoặc chuyển sinh viên sang lớp hợp lệ trước. Không tự giả định xóa dây chuyền. SET NULL không phù hợp với SV.MaLop bắt buộc.'],
+ ['Sửa mã sinh viên trong DK dẫn đến trùng cặp','Đổi (S2, CSDL) thành (S1, CSDL) trùng với dòng sẵn có dù S1 tồn tại. Khóa chính ghép bị vi phạm. Giữ nguyên dữ liệu, kiểm tra lại đúng lượt cần sửa.']
+ ],drills:[['Đổi ngày đăng ký thành NULL có hợp lệ không?','Không. NgayDK được khai báo NOT NULL. Mất ngày đăng ký sẽ thiếu thông tin bắt buộc nên hệ quản trị cần từ chối.'],['Xóa một dòng DK có làm hỏng FK từ DK sang SV không?','Bản thân thao tác xóa dòng con không gây mồ côi theo FK này. Nếu có quy tắc khác, phải xét riêng.']]}
+];
+const exams=[
+ {id:'A',name:'Quản lý bán hàng',desc:'Khách hàng, đơn hàng và sản phẩm',story:'Khách hàng có mã và tên, có thể chưa đặt đơn nào. Mỗi đơn có mã, ngày đặt và thuộc đúng một khách. Sản phẩm có mã, tên và đơn giá, có thể chưa được bán. Mỗi đơn gồm ít nhất một sản phẩm. Mỗi sản phẩm xuất hiện tối đa một dòng trong cùng đơn. Cần lưu số lượng mua ở từng dòng. Giả sử đơn giá ổn định, số lượng là số nguyên dương và bắt buộc có giá trị.',
+ schema:[['KH','MaKH','TenKH'],['DON','MaDon','NgayDat, MaKH'],['SP','MaSP','TenSP, DonGia'],['CT','MaDon, MaSP','SoLuong']],
+ refs:'DON.MaKH → KH.MaKH bắt buộc NOT NULL. CT.MaDon → DON.MaDon và CT.MaSP → SP.MaSP đều không được NULL vì thuộc khóa chính ghép. CT.SoLuong cũng bắt buộc NOT NULL.',
+ parts:[
+ ['Lý thuyết','Phân biệt siêu khóa, khóa ứng viên và khóa chính. Dùng bảng sản phẩm để minh họa.','Siêu khóa xác định duy nhất mỗi bộ. Khóa ứng viên là siêu khóa tối thiểu theo bao hàm. Khóa chính là khóa ứng viên được chọn. MaSP là khóa ứng viên được chọn làm khóa chính. (MaSP, TenSP) là siêu khóa nhưng có thể bỏ TenSP.'],
+ ['Vẽ ER','Xác định các tập thực thể, khóa, thuộc tính, mối kết hợp và bản số ở mỗi đầu. Vẽ sơ đồ hoàn chỉnh.','ER'],
+ ['Chuyển lược đồ','Chuyển mô hình trên thành các quan hệ. Gạch chân khóa chính, chỉ đích tham chiếu và những khóa ngoại bắt buộc.','SCHEMA'],
+ ['Đại số quan hệ','a) Tìm mã và tên sản phẩm có đơn giá từ 100000. b) Lấy tên khách đã mua sản phẩm P01.',`a) π[MaSP, TenSP] (σ[DonGia ≥ 100000] (SP))
+b) T ← σ[MaSP = 'P01'] (CT)
+   U ← DON ⋈[DON.MaDon = T.MaDon] T
+   KQ ← π[TenKH] (KH ⋈[KH.MaKH = U.MaKH] U)`],
+ ['Viết SQL','a) Tìm mã, tên sản phẩm có giá từ 100000 đến 500000, sắp giá giảm, mã tăng. b) Xuất mã, tên và số đơn mỗi khách, kể cả khách chưa mua. c) Xuất mã đơn và tổng tiền của các đơn có tổng tiền trên 1000000. d) Lấy mã và tên sản phẩm chưa từng bán. e) Tăng 5% đơn giá sản phẩm có giá dưới 100000. Các câu xét độc lập.',`-- a
+SELECT MaSP, TenSP FROM SP
+WHERE DonGia BETWEEN 100000 AND 500000
+ORDER BY DonGia DESC, MaSP ASC;
+-- b
+SELECT k.MaKH, k.TenKH, COUNT(d.MaDon) AS SoDon
+FROM KH k LEFT JOIN DON d ON d.MaKH = k.MaKH
+GROUP BY k.MaKH, k.TenKH;
+-- c
+SELECT c.MaDon, SUM(c.SoLuong * s.DonGia) AS TongTien
+FROM CT c INNER JOIN SP s ON c.MaSP = s.MaSP
+GROUP BY c.MaDon HAVING SUM(c.SoLuong * s.DonGia) > 1000000;
+-- d
+SELECT s.MaSP, s.TenSP FROM SP s
+WHERE NOT EXISTS (SELECT 1 FROM CT c WHERE c.MaSP = s.MaSP);
+-- e
+UPDATE SP SET DonGia = DonGia * 1.05 WHERE DonGia < 100000;`,'Ở câu b, COUNT(d.MaDon) bỏ qua giá trị NULL của khách chưa mua. Ở câu c, tính số lượng nhân đơn giá cho từng sản phẩm rồi cộng theo đơn. Câu d kiểm tra từng sản phẩm xem có dòng CT tương ứng hay chưa.'],
+ ['Ràng buộc toàn vẹn','Một dòng CT được thêm với số lượng 0. Sau đó người dùng muốn xóa một khách còn đơn hàng. Xét riêng mỗi thao tác, nêu hậu quả và cách xử lý.','Số lượng 0 sai miền và khiến chi tiết mua không hợp lệ. Khai báo SoLuong INT NOT NULL CHECK (SoLuong > 0). Xóa KH còn DON có thể để lại đơn mất khách. Dùng FK DON.MaKH tham chiếu KH.MaKH và từ chối xóa khi còn đơn. Yêu cầu mỗi đơn có ít nhất một dòng CT cần kiểm tra bổ sung, bản thân FK của CT không bảo đảm điều này.']
+ ]},
+ {id:'B',name:'Quản lý nhân sự',desc:'Phòng ban, nhân viên và dự án',story:'Phòng ban có mã và tên, có thể chưa có nhân viên. Mỗi nhân viên có mã, họ tên, lương và thuộc đúng một phòng. Mỗi dự án có mã và tên. Nhân viên có thể tham gia nhiều dự án hoặc chưa tham gia. Dự án có thể có nhiều người hoặc chưa có ai. Mỗi cặp nhân viên và dự án có tối đa một lần phân công. Mỗi phân công phải ghi số giờ nguyên từ 1 đến 200.',
+ schema:[['PHONG','MaP','TenP'],['NV','MaNV','HoTen, Luong, MaP'],['DA','MaDA','TenDA'],['PC','MaNV, MaDA','SoGio']],
+ refs:'NV.MaP → PHONG.MaP bắt buộc NOT NULL. PC.MaNV → NV.MaNV và PC.MaDA → DA.MaDA đều thuộc khóa chính ghép nên không được NULL. PC.SoGio cũng bắt buộc NOT NULL.',
+ parts:[
+ ['Lý thuyết','Phân biệt thuộc tính phức hợp với thuộc tính đa trị. Cho ví dụ về nhân viên.','Phức hợp là chia được thành các phần có ý nghĩa, như họ tên tách thành họ, tên đệm và tên. Đa trị là có thể mang nhiều giá trị ở cùng một thực thể, như nhiều số điện thoại. Một họ tên phức hợp vẫn có thể là đơn trị.'],
+ ['Vẽ ER','Vẽ ER, ghi rõ khóa và bản số. Giải thích tại sao số giờ không thuộc riêng nhân viên hoặc dự án.','ER'],
+ ['Chuyển lược đồ','Chuyển thành các quan hệ. Chỉ ra khóa chính, khóa ghép, các FK và điều kiện không nhận NULL.','SCHEMA'],
+ ['Đại số quan hệ','a) Lấy mã và tên nhân viên có lương trên 12000000. b) Liệt kê tên dự án có nhân viên phòng P1 tham gia.',`a) π[MaNV, HoTen] (σ[Luong > 12000000] (NV))
+b) T ← σ[MaP = 'P1'] (NV)
+   U ← T ⋈[T.MaNV = PC.MaNV] PC
+   KQ ← π[TenDA] (U ⋈[U.MaDA = DA.MaDA] DA)`],
+ ['Viết SQL','a) Lấy mã và họ tên người có lương cao hơn trung bình toàn công ty. b) Liệt kê mã phòng khác nhau có người tham gia dự án D1. c) Xuất mã, tên và số người của mỗi dự án, kể cả dự án trống. d) Lấy mã nhân viên và tổng số giờ của người làm trên 100 giờ tính trên mọi dự án. e) Xóa phân công của N1 cho D2 nếu số giờ dưới 5. Xét độc lập.',`-- a
+SELECT MaNV, HoTen FROM NV WHERE Luong > (SELECT AVG(Luong) FROM NV);
+-- b
+SELECT DISTINCT n.MaP FROM NV n
+INNER JOIN PC p ON p.MaNV = n.MaNV WHERE p.MaDA = 'D1';
+-- c
+SELECT d.MaDA, d.TenDA, COUNT(p.MaNV) AS SoNguoi
+FROM DA d LEFT JOIN PC p ON d.MaDA = p.MaDA
+GROUP BY d.MaDA, d.TenDA;
+-- d
+SELECT MaNV, SUM(SoGio) AS TongGio FROM PC
+GROUP BY MaNV HAVING SUM(SoGio) > 100;
+-- e
+DELETE FROM PC WHERE MaNV = 'N1' AND MaDA = 'D2' AND SoGio < 5;`,'Ở câu b, nhiều người cùng phòng có thể cùng tham gia D1 nên dùng DISTINCT. Câu c giữ mọi dự án bằng LEFT JOIN. Câu d lọc tổng bằng HAVING vì một người có thể đủ giờ nhờ nhiều dự án.'],
+ ['Ràng buộc toàn vẹn','Khai báo PC, biết mã ở hai bảng đích có kiểu VARCHAR(12). Phân tích trường hợp đổi SoGio thành NULL và thêm một cặp đã tồn tại.',`CREATE TABLE PC (
+  MaNV VARCHAR(12) NOT NULL REFERENCES NV(MaNV),
+  MaDA VARCHAR(12) NOT NULL REFERENCES DA(MaDA),
+  SoGio INT NOT NULL CHECK (SoGio BETWEEN 1 AND 200),
+  PRIMARY KEY (MaNV, MaDA)
+);`,'Giờ NULL làm mất thông tin bắt buộc. NOT NULL từ chối cập nhật. Thêm trùng cặp làm lặp phân công và có thể gây đếm hai lần. Khóa chính ghép từ chối thao tác này.']
+ ]}
+];
